@@ -1,10 +1,11 @@
 import { Outlet } from "react-router";
-import { AuthCheck, Navbar } from "@/components/common";
+import { AuthCheck } from "@/components/common";
+import { Header } from "@/components/ui/header-3";
 
 const Layout = () => {
   return (
     <AuthCheck>
-      <Navbar />
+      <Header />
       <Outlet />
     </AuthCheck>
   );

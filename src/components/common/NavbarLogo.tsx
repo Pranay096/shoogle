@@ -7,7 +7,7 @@ export default function NavbarLogo() {
       <img
         src={logo}
         alt="logo"
-        className="h-18 rounded-full border transition-transform hover:scale-120"
+        className="h-10 rounded-full border transition-transform hover:scale-110"
       />
     </NavLink>
   );

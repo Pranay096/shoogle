@@ -1,19 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Sparkles, MessageCircle, ShoppingBag, LoaderCircle } from "lucide-react";
+import { Sparkles, MessageCircle, ShoppingBag, Search, Verified, Star } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router";
 import { AuthModal } from "@/components/modals";
-import { SplitText } from "@/components/animations";
-import { Loader } from "@/components/common";
+import { motion } from "framer-motion";
 
 const HeroSection = () => {
-  const [fontLoaded, setFontLoaded] = useState(false);
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  const [authModal, setAuthModal] = useState<{ 
-    isOpen: boolean; 
+  const [authModal, setAuthModal] = useState<{
+    isOpen: boolean;
     mode: "shopping" | "selling";
     initialAuthMode: "login" | "signup";
   }>({
@@ -39,187 +37,188 @@ const HeroSection = () => {
   };
 
   const handleAuthSuccess = () => {
-    if (authModal.mode === "shopping") {
-      navigate("/discover");
-    } else {
-      navigate("/dashboard");
-    }
+    navigate(authModal.mode === "shopping" ? "/discover" : "/dashboard");
   };
-
-  // animations start after font loads
-  useEffect(() => {
-    document.fonts.ready.then(() => {
-      setFontLoaded(true);
-    });
-  }, []);
-
-  if (!fontLoaded) {
-    return <Loader />;
-  }
 
   return (
     <>
-      <section className="relative max-w-full overflow-hidden px-2 pt-14 pb-10 sm:px-6 sm:pt-20 sm:pb-16 lg:px-12">
-        <div className="relative mx-auto w-full">
-          <div className="space-y-6 px-2 text-center sm:space-y-8">
-            <div className="font-bold tracking-tight">
-              {fontLoaded && (
-                <SplitText
-                  text="Shoogle"
-                  className="text-3xl leading-snug text-primary sm:text-5xl md:text-6xl lg:text-7xl"
-                  delay={100}
-                  duration={1}
-                  ease="elastic.out(1.5,0.8)"
-                  splitType="chars"
-                  from={{ opacity: 0, y: -50 }}
-                  to={{ opacity: 1, y: 0 }}
-                  threshold={0.1}
-                  rootMargin="-100px"
-                  textAlign="center"
-                />
-              )}
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
-                Find Anything, Sell Everything
-              </h1>
-            </div>
+      <section className="relative flex min-h-[calc(100vh-4rem)] w-full items-center overflow-hidden bg-background py-12 lg:py-0">
+        {/* Abstract Background Elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-[-20%] right-[-10%] h-[600px] w-[600px] rounded-full bg-primary/5 blur-3xl" />
+          <div className="absolute bottom-[-20%] left-[-10%] h-[600px] w-[600px] rounded-full bg-accent/10 blur-3xl" />
+          <div className="absolute top-[40%] left-[20%] h-[300px] w-[300px] rounded-full bg-blue-400/10 blur-3xl opacity-50" />
+        </div>
 
-            <p className="mx-auto max-w-full px-1 text-base leading-relaxed text-muted-foreground sm:max-w-3xl sm:text-xl">
-              Search <strong className="text-foreground">"swimming pool near me"</strong> or 
-              <strong className="text-foreground"> "iPhone under ₹50,000"</strong> and connect with 
-              trusted local sellers instantly.
-            </p>
+        <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
 
-            {/* Quick Benefits */}
-            <div className="mx-auto max-w-2xl">
-              <div className="flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <span className="text-green-500">✓</span>
-                  <span>No registration needed to search</span>
+            {/* Left Column: Content */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="flex flex-col items-center text-center lg:items-start lg:text-left space-y-8"
+            >
+              <div className="space-y-6">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.2, duration: 0.4 }}
+                  className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary ring-1 ring-inset ring-primary/20"
+                >
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  AI-Powered Local Marketplace
+                </motion.div>
+
+                <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl xl:text-6xl leading-[1.1]">
+                  Find Anything, <br />
+                  <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600">
+                    Sell Everything
+                  </span>
+                </h1>
+
+                <p className="mx-auto max-w-2xl text-base text-muted-foreground lg:mx-0 lg:text-lg leading-relaxed">
+                  Experience the future of local commerce. Type naturally to find what you need,
+                  or list items in seconds. Safe, simple, and smart.
+                </p>
+              </div>
+
+              <div className="flex flex-col w-full sm:flex-row gap-4 justify-center lg:justify-start">
+                <Button
+                  size="lg"
+                  className="w-full sm:w-auto text-base h-12 px-6 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow"
+                  onClick={handleStartShopping}
+                >
+                  <Search className="mr-2 h-4 w-4" />
+                  Start Exploring
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto text-base h-12 px-6 rounded-xl border-2 hover:bg-muted/50"
+                  onClick={handleStartSelling}
+                >
+                  <ShoppingBag className="mr-2 h-4 w-4" />
+                  Start Selling
+                </Button>
+              </div>
+
+              {/* Quick Stats/Trust Indicators */}
+              <div className="pt-8 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 w-full border-t border-border/50">
+                <div className="flex flex-col items-center lg:items-start">
+                  <span className="text-xl font-bold text-foreground">25K+</span>
+                  <span className="text-sm text-muted-foreground">Active Users</span>
                 </div>
-                <div className="flex items-center gap-1">
-                  <span className="text-green-500">✓</span>
-                  <span>Direct WhatsApp contact</span>
+                <div className="flex flex-col items-center lg:items-start">
+                  <span className="text-xl font-bold text-foreground">50+</span>
+                  <span className="text-sm text-muted-foreground">Cities</span>
                 </div>
-                <div className="flex items-center gap-1">
-                  <span className="text-green-500">✓</span>
-                  <span>Real ratings & reviews</span>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex w-full max-w-full flex-col items-center justify-center gap-3 pt-2 sm:flex-row sm:gap-4 sm:pt-4">
-              <Button
-                size="lg"
-                className="group w-full cursor-pointer bg-primary px-6 py-5 text-base font-semibold text-primary-foreground glow-effect hover:bg-primary/90 sm:w-auto sm:px-8 sm:py-6 sm:text-lg"
-                onClick={handleStartShopping}
-              >
-                <MessageCircle className="mr-2 h-5 w-5 group-hover:animate-pulse" />
-                Search & Buy
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full border-primary/20 px-6 py-5 text-base hover:bg-primary/5 sm:w-auto sm:px-8 sm:py-6 sm:text-lg"
-                onClick={handleStartSelling}
-              >
-                <ShoppingBag className="mr-2 h-5 w-5" />
-                List & Sell
-              </Button>
-            </div>
-
-            {/* Popular Categories */}
-            <div className="mx-auto max-w-3xl">
-              <p className="mb-3 text-sm text-muted-foreground">Popular right now:</p>
-              <div className="flex flex-wrap justify-center gap-2">
-                {[
-                  "🏊‍♂️ Swimming Pools",
-                  "📱 Smartphones", 
-                  "💪 Gyms",
-                  "💻 Laptops",
-                  "💄 Beauty Salons",
-                  "📚 Coaching"
-                ].map((category, index) => (
-                  <button
-                    key={index}
-                    onClick={handleStartShopping}
-                    className="rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors"
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Social Proof */}
-            <div className="flex flex-col items-center justify-center gap-6 pt-9 text-xs text-muted-foreground sm:flex-row sm:gap-8 sm:pt-12 sm:text-sm">
-              <div className="flex items-center gap-2">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3, 4].map(i => (
-                    <div
-                      key={i}
-                      className="h-7 w-7 rounded-full border-2 border-background bg-linear-to-r from-[#e0a800] to-[#fdd676] sm:h-8 sm:w-8"
-                    ></div>
-                  ))}
-                </div>
-                <span>25,000+ users across India</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 animate-glow text-accent" />
-                <span>Smart local search</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                <span>Verified sellers only</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mx-auto mt-10 w-full max-w-[95vw] sm:mt-16 sm:max-w-4xl">
-            <div className="mb-4 text-center">
-              <p className="text-sm font-medium text-muted-foreground">See how it works:</p>
-            </div>
-            <div className="relative overflow-hidden rounded-2xl border bg-card glow-effect shadow-2xl">
-              <div className="bg-linear-to-r from-[#3B82F6] to-[#60A5FA] p-1">
-                <div className="rounded-xl bg-background p-4 sm:p-6">
-                  <div className="mb-3 flex items-center gap-2 sm:mb-4 sm:gap-3">
-                    <div className="h-2 w-2 rounded-full bg-red-500 sm:h-3 sm:w-3"></div>
-                    <div className="h-2 w-2 rounded-full bg-yellow-500 sm:h-3 sm:w-3"></div>
-                    <div className="h-2 w-2 rounded-full bg-green-500 sm:h-3 sm:w-3"></div>
-                    <span className="ml-2 text-xs text-muted-foreground">Shoogle Search</span>
+                <div className="hidden sm:flex flex-col items-center lg:items-start">
+                  <div className="flex items-center gap-1 font-bold text-foreground text-xl">
+                    4.9 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                   </div>
-                  <div className="space-y-2 sm:space-y-4">
-                    <div className="flex justify-end">
-                      <div className="max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-xs break-words text-primary-foreground sm:max-w-[60%] sm:text-base">
-                        "Best swimming pool near me"
-                      </div>
+                  <span className="text-sm text-muted-foreground">User Rating</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Column: Visual/Mockup */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, x: 20 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              transition={{ delay: 0.3, duration: 0.7 }}
+              className="relative mx-auto w-full max-w-lg lg:max-w-none"
+            >
+              {/* Floating Cards Effect */}
+              <div className="relative z-10 py-8 lg:py-0">
+                <div className="absolute -top-12 -right-8 -z-10 h-72 w-72 rounded-full bg-blue-500/20 blur-[100px]" />
+
+                {/* Main Card */}
+                <div className="relative overflow-hidden rounded-2xl border bg-background/80 backdrop-blur-xl shadow-2xl">
+                  <div className="border-b px-4 py-3 bg-muted/30 flex items-center gap-2">
+                    <div className="flex gap-1.5">
+                      <div className="h-3 w-3 rounded-full bg-red-400/80" />
+                      <div className="h-3 w-3 rounded-full bg-amber-400/80" />
+                      <div className="h-3 w-3 rounded-full bg-emerald-400/80" />
                     </div>
-                    <div className="flex justify-start">
-                      <div className="max-w-full rounded-2xl rounded-bl-sm bg-muted px-3 py-2 text-xs sm:max-w-md sm:text-base">
-                        <p>🏊‍♂️ Found 8 swimming pools nearby! Here are top rated:</p>
-                        <div className="mt-2 grid grid-cols-2 gap-2">
-                          <div className="min-w-0 rounded-lg border bg-background p-2 sm:p-3">
-                            <div className="mb-1 h-12 w-full rounded bg-linear-to-r from-blue-400 to-blue-500 sm:mb-2 sm:h-20"></div>
-                            <p className="text-xs font-medium">AquaFit Pool</p>
-                            <p className="text-xs text-muted-foreground">⭐ 4.8 • ₹2,500/month</p>
-                          </div>
-                          <div className="min-w-0 rounded-lg border bg-background p-2 sm:p-3">
-                            <div className="mb-1 h-12 w-full rounded bg-linear-to-r from-green-400 to-blue-400 sm:mb-2 sm:h-20"></div>
-                            <p className="text-xs font-medium">Elite Swimming</p>
-                            <p className="text-xs text-muted-foreground">⭐ 4.6 • ₹3,000/month</p>
+                    <div className="flex-1 bg-muted/50 rounded-md h-6 mx-4" />
+                  </div>
+
+                  <div className="p-6 space-y-6">
+                    {/* Chat Bubble Interface */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.8 }}
+                      className="flex gap-3"
+                    >
+                      <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                        <span className="text-xs font-bold text-primary">U</span>
+                      </div>
+                      <div className="bg-muted p-3 rounded-2xl rounded-tl-sm text-sm text-foreground max-w-[85%]">
+                        I'm looking for a second-hand acoustic guitar under ₹5000 in Mumbai.
+                      </div>
+                    </motion.div>
+
+                    <motion.div
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 1.2 }}
+                      className="flex gap-3 flex-row-reverse"
+                    >
+                      <div className="h-8 w-8 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0">
+                        <Sparkles className="h-4 w-4 text-blue-600" />
+                      </div>
+                      <div className="bg-primary/10 p-3 rounded-2xl rounded-tr-sm text-sm text-foreground max-w-[85%]">
+                        Found 12 great options near you! Here's a highly rated one:
+
+                        <div className="mt-3 flex gap-3 p-2 bg-background/50 rounded-xl border">
+                          <div className="h-16 w-16 bg-muted rounded-lg shrink-0" />
+                          <div className="flex flex-col justify-center min-w-0">
+                            <span className="font-semibold text-sm truncate">Yamaha F310 Acoustic</span>
+                            <span className="text-xs text-muted-foreground">📍 Bandra West • 2.1km</span>
+                            <div className="flex items-center gap-1 mt-1">
+                              <span className="font-bold text-sm">₹4,500</span>
+                              <span className="text-[10px] bg-green-500/10 text-green-600 px-1.5 py-0.5 rounded-full">Good Deal</span>
+                            </div>
                           </div>
                         </div>
-                        <div className="mt-2 text-center">
-                          <button className="text-xs text-primary hover:underline">
-                            💬 Contact sellers directly
-                          </button>
-                        </div>
                       </div>
-                    </div>
+                    </motion.div>
                   </div>
                 </div>
+
+                {/* Floating Elements */}
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 1.4 }}
+                  className="absolute -bottom-6 -left-6 bg-background rounded-xl p-4 shadow-xl border flex items-center gap-3 z-20 max-w-[200px]"
+                >
+                  <div className="bg-green-100 p-2 rounded-full">
+                    <Verified className="h-5 w-5 text-green-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground">Trust Score</p>
+                    <p className="font-bold text-foreground">100% Verified</p>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ y: -20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 1.6 }}
+                  className="absolute -top-6 -right-6 bg-background rounded-xl p-4 shadow-xl border z-20 items-center justify-center hidden sm:flex"
+                >
+                  <div className="text-center">
+                    <p className="text-2xl font-bold text-primary">2m+</p>
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Searches</p>
+                  </div>
+                </motion.div>
+
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

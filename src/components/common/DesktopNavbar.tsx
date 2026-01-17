@@ -11,8 +11,8 @@ import { AuthModal } from "@/components/modals";
 export default function DesktopNavbar() {
   const { user, setUserLoading, clearContext } = useAuth();
   const navigate = useNavigate();
-  const [authModal, setAuthModal] = useState<{ 
-    isOpen: boolean; 
+  const [authModal, setAuthModal] = useState<{
+    isOpen: boolean;
     mode: "shopping" | "selling";
     initialAuthMode: "login" | "signup";
   }>({

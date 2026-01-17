@@ -1,89 +1,91 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { MessageCircle, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { useRef } from "react";
+import { MessageCircle, Search, ShoppingBag, Sparkles, ArrowRight, ArrowDown } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const HowItWorks = () => {
   const steps = [
     {
-      number: "01",
+      number: "1",
       icon: MessageCircle,
       title: "Just Ask",
-      description:
-        "Type what you're looking for in natural language. 'Need a birthday gift for my mom under ₹2000'",
-      color: "primary",
+      description: "Type what you need in plain English.",
+      delay: 0,
     },
     {
-      number: "02",
+      number: "2",
       icon: Sparkles,
-      title: "AI Magic",
-      description:
-        "Our AI understands your needs and searches through thousands of listings to find perfect matches.",
-      color: "accent",
+      title: "AI Analysis",
+      description: "Our engine understands your intent instantly.",
+      delay: 0.2,
     },
     {
-      number: "03",
+      number: "3",
       icon: Search,
-      title: "Discover Results",
-      description:
-        "Browse beautiful, curated results with images, prices, and seller info - all filtered for you.",
-      color: "primary",
+      title: "Find Match",
+      description: "We locate the perfect item nearby.",
+      delay: 0.4,
     },
     {
-      number: "04",
+      number: "4",
       icon: ShoppingBag,
-      title: "Connect & Buy",
-      description:
-        "Chat directly with sellers, negotiate, and complete your purchase. It's that simple!",
-      color: "accent",
+      title: "Purchase",
+      description: "Secure deal with a single click.",
+      delay: 0.6,
     },
   ];
 
   return (
-    <section className="min-w-full overflow-x-hidden bg-muted/30 px-2 py-12 sm:px-8 sm:py-20 lg:px-12">
-      <div className="mx-auto w-full max-w-7xl">
-        {/* Section Header */}
-        <div className="mb-10 px-1 text-center sm:mb-16">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary sm:mb-6">
-            <Sparkles className="h-4 w-4" />
-            How It Works
-          </div>
-          <div className="mb-4 text-2xl font-bold sm:mb-6 sm:text-4xl lg:text-5xl">
-            <h1 className="mb-2 text-foreground">Shopping Made</h1>
-            <h1 className="gradient-text">Ridiculously Simple</h1>
-          </div>
-          <p className="mx-auto max-w-full text-base text-muted-foreground sm:max-w-2xl sm:text-lg">
-            Four easy steps to find anything you need. No complicated searches, no endless scrolling
-            - just conversation.
+    <section className="relative py-24 lg:py-32 overflow-hidden bg-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div className="max-w-3xl mx-auto text-center mb-20">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-slate-900">
+            It's almost <span className="text-blue-600">too easy.</span>
+          </h2>
+          <p className="text-lg text-slate-600">
+            We removed the friction. You just find what you love.
           </p>
         </div>
-        {/* Steps */}
-        <div className="grid max-w-full grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <Card
-              key={index}
-              className="group relative min-h-[240px] border-2 bg-background/80 backdrop-blur-xs transition-all duration-300 hover:border-primary/20 hover:shadow-lg"
-            >
-              <CardContent className="flex flex-col items-center p-6 text-center sm:p-8">
-                {/* Step Number */}
-                <div
-                  className={`absolute -top-4 left-1/2 h-7 w-7 -translate-x-1/2 transform rounded-full sm:h-8 sm:w-8 bg-${step.color} flex items-center justify-center text-xs font-bold text-white sm:text-sm`}
-                >
-                  {step.number}
+
+        <div className="relative">
+          {/* Connecting Line (Desktop) */}
+          <div className="hidden md:block absolute top-[60px] left-0 w-full h-1 bg-gradient-to-r from-slate-100 via-blue-200 to-slate-100 z-0" />
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative z-10">
+            {steps.map((step, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: step.delay }}
+                className="flex flex-col items-center text-center group"
+              >
+                {/* Step Circle */}
+                <div className="w-32 h-32 rounded-full bg-white border-4 border-slate-50 shadow-xl flex items-center justify-center mb-8 relative z-10 transition-transform group-hover:scale-110 group-hover:border-blue-100 group-hover:shadow-blue-200/50">
+                  <div className="w-24 h-24 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                    <step.icon className="w-10 h-10" />
+                  </div>
+                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-sm border-4 border-white">
+                    {step.number}
+                  </div>
                 </div>
-                {/* Icon */}
-                <div
-                  className={`bg-${step.color}/10 mx-auto mb-4 w-fit rounded-xl p-3 transition-transform group-hover:scale-110 sm:mb-6 sm:p-4`}
-                >
-                  <step.icon className={`h-7 w-7 sm:h-8 sm:w-8 text-${step.color}`} />
-                </div>
-                {/* Content */}
-                <h3 className="mb-2 text-base font-bold sm:mb-4 sm:text-xl">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+
+                <h3 className="text-xl font-bold text-slate-900 mb-2">{step.title}</h3>
+                <p className="text-slate-500 leading-relaxed text-sm max-w-[200px]">
                   {step.description}
                 </p>
-              </CardContent>
-            </Card>
-          ))}
+
+                {/* Mobile Arrow */}
+                {i !== steps.length - 1 && (
+                  <ArrowDown className="md:hidden mt-8 text-slate-300" />
+                )}
+              </motion.div>
+            ))}
+          </div>
         </div>
+
       </div>
     </section>
   );
